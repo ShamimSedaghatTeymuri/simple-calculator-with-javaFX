@@ -15,9 +15,9 @@ public class Main extends Application {
         GridPane grid = new GridPane();
 
         TextField display = new TextField();
+        display.setPrefSize(430, 100);
         display.setEditable(false);
-
-        display.setStyle("-fx-font-size: 24px; -fx-alignment: center-right; -fx-background-color: #dfe69d");
+        display.getStyleClass().add("text-field-display");
 
         Button btn0 = new Button("0");
         Button btn1 = new Button("1");
@@ -36,36 +36,41 @@ public class Main extends Application {
         Button btnDivide = new Button("÷");
         Button btnEquals = new Button("=");
         Button btnClear = new Button("C");
+        Button btnSign = new Button("-/+");
+        Button btnPercent = new Button("%");
 
         grid.add(display, 0, 0, 4, 1);
 
-        grid.add(btn7 , 0, 1);
-        grid.add(btn8 , 1, 1);
-        grid.add(btn9 , 2, 1);
-        grid.add(btnDivide , 3, 1);
+        grid.add(btnClear, 0, 1);
+        grid.add(btnSign, 1, 1);
+        grid.add(btnPercent, 2, 1);
+        grid.add(btnDivide, 3, 1);
 
-        grid.add(btn4 , 0, 2);
-        grid.add(btn5 , 1, 2);
-        grid.add(btn6 , 2, 2);
-        grid.add(btnMultiply , 3, 2);
+        grid.add(btn7 , 0 , 2);
+        grid.add(btn8, 1, 2);
+        grid.add(btn9, 2, 2);
+        grid.add(btnMultiply, 3, 2);
 
-        grid.add(btn1 , 0, 3);
-        grid.add(btn2 , 1, 3);
-        grid.add(btn3 , 2, 3);
-        grid.add(btnSubtract , 3, 3);
+        grid.add(btn4, 0, 3);
+        grid.add(btn5, 1, 3);
+        grid.add(btn6, 2, 3);
+        grid.add(btnSubtract, 3, 3);
 
-        grid.add(btn0 , 0, 4);
-        grid.add(btnDot , 1, 4);
-        grid.add(btnEquals , 2, 4);
-        grid.add(btnAdd , 3, 4);
+        grid.add(btn1, 0, 4);
+        grid.add(btn2, 1, 4);
+        grid.add(btn3, 2, 4);
+        grid.add(btnAdd, 3, 4);
 
-        grid.add(btnClear , 0, 5, 4, 1);
+        grid.add(btn0, 0, 5, 2, 1);
+        grid.add(btnDot, 2,5);
+        grid.add(btnEquals, 3, 5);
 
         grid.setHgap(5);
         grid.setVgap(5);
         grid.setPadding(new javafx.geometry.Insets(10));
 
-        setNumberButtonStyle(btn0);
+        btn0.setPrefSize(200, 100);
+        btn0.getStyleClass().add("button-number");
         setNumberButtonStyle(btn1);
         setNumberButtonStyle(btn2);
         setNumberButtonStyle(btn3);
@@ -75,19 +80,21 @@ public class Main extends Application {
         setNumberButtonStyle(btn7);
         setNumberButtonStyle(btn8);
         setNumberButtonStyle(btn9);
+        setNumberButtonStyle(btnDot);
 
-        setButtonStyle(btnDot);
         setButtonStyle(btnAdd);
         setButtonStyle(btnSubtract);
         setButtonStyle(btnEquals);
         setButtonStyle(btnMultiply);
         setButtonStyle(btnDivide);
+        setButtonStyle(btnPercent);
+        setButtonStyle(btnSign);
 
-        btnClear.setPrefSize(420, 100);
-        btnClear.setStyle("-fx-font-size: 18px; -fx-background-color: #8081f1");
+        btnClear.setPrefSize(100, 100);
+        btnClear.getStyleClass().add("clear-button");
 
-
-        Scene scene = new Scene(grid, 430, 630);
+        Scene scene = new Scene(grid, 430, 650);
+        scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         primaryStage.setScene(scene);
         primaryStage.show();
 
@@ -145,6 +152,20 @@ public class Main extends Application {
             num1 = 0;
             operator = "";
         });
+        btnSign.setOnAction(e -> {
+            if(!display.getText().isEmpty()){
+                double value = Double.parseDouble(display.getText());
+                value = -value;
+                display.setText(String.valueOf(value));
+            }
+        });
+        btnPercent.setOnAction(e -> {
+            if(!display.getText().isEmpty()){
+                double value = Double.parseDouble(display.getText());
+                value = value / 100;
+                display.setText(String.valueOf(value));
+            }
+        });
 
         btnEquals.setOnAction(e -> {
             if (!display.getText().isEmpty()) {
@@ -172,13 +193,14 @@ public class Main extends Application {
                 operator = "";
             }
         });
+
     }
     public void setNumberButtonStyle(Button button) {
         button.setPrefSize(100, 100);
-        button.setStyle("-fx-font-size: 18px; -fx-background-color: #95e695");
+        button.getStyleClass().add("button-number");
     }
     public void setButtonStyle(Button button) {
         button.setPrefSize(100, 100);
-        button.setStyle("-fx-font-size: 18px; -fx-background-color: #ff9ca2");
+        button.getStyleClass().add("button-operator");
     }
 }

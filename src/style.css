@@ -1,0 +1,39 @@
+.button-number {
+    -fx-font-size: 18px;
+    -fx-background-color: #95e695;
+    -fx-background-radius: 10;
+    -fx-transition: all 0.2s ease-in-out;
+}
+.button-number:hover {
+    -fx-background-color: rgba(149, 230, 150, 0.63);
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+.button-operator {
+    -fx-font-size: 18px;
+    -fx-background-color: #ff9ca2;
+    -fx-background-radius: 10;
+    -fx-transition: all 0.2s ease-in-out;
+}
+.button-operator:hover {
+    -fx-background-color: rgba(255, 156, 162, 0.7);
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+.text-field-display {
+    -fx-font-size: 24px;
+    -fx-alignment: center-right;
+    -fx-background-color: #dfe69d;
+    -fx-background-radius: 10;
+}
+.clear-button {
+    -fx-font-size: 18px;
+    -fx-background-color: #8081f1;
+    -fx-background-radius: 10;
+    -fx-transition: all 0.2s ease-in-out;
+}
+.clear-button:hover {
+    -fx-background-color: rgba(128, 129, 241, 0.63);
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
